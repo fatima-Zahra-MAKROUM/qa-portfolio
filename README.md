@@ -1,72 +1,78 @@
-# \# OrangeHRM : portfolio QA (tests manuels et automatisés)
+\# OrangeHRM : portfolio QA
 
-# 
 
-# Projet de test sur la démo publique
 
-# \[OrangeHRM](https://opensource-demo.orangehrmlive.com).
+Tests manuels et automatisés sur la \[démo publique OrangeHRM](https://opensource-demo.orangehrmlive.com).
 
-# 
 
-# \## Périmètre
 
-# \- 13 scénarios de test : Authentication, PIM, Leave, Buzz
+\## Périmètre
 
-# \- 51 test cases détaillés : Login (14) et PIM (37)
 
-# \- 24 test cases automatisés
 
-# 
+\- 13 scénarios de test : Authentication, PIM, Leave, Buzz
 
-# \## Résultats des tests manuels
+\- 51 test cases détaillés : Login (14) et PIM (37)
 
-# 50 Passed, 1 Failed : TC-LOGIN-12 (réinitialisation du mot de passe,
+\- 24 test cases automatisés
 
-# erreur HTTP 504).
 
-# 
 
-# \## Stack
+\## Résultats des tests manuels
 
-# Java 17, Selenium 4.42.0, TestNG, Maven, Page Object Model, Chrome
 
-# 
 
-# \## Ce que couvre l'automatisation
+50 Passed, 1 Failed : TC-LOGIN-12 (réinitialisation du mot de passe, erreur HTTP 504).
 
-# \- Connexion valide, invalide et champs vides
 
-# \- Recherche d'employés
 
-# \- Ajout d'un employé, champs obligatoires, upload de photo
+\## Stack
 
-# \- Valeurs limites (username) et règles du mot de passe (DataProvider)
 
-# \- Suppression et annulation via une fenêtre modale
 
-# \- Capture d'écran automatique en cas d'échec
+Java 17, Selenium 4.42.0, TestNG, Maven, Page Object Model, Chrome
 
-# 
 
-# \## Lancer les tests
 
-# Prérequis : JDK 17, Maven, Google Chrome.
+\## Ce que couvre l'automatisation
 
-# 
 
-# ```
 
-# cd automation-selenium/automation-selenium
+\- Connexion valide, invalide et champs vides
 
-# mvn test
+\- Recherche d'employés
 
-# ```
+\- Ajout d'un employé, champs obligatoires, upload de photo
 
-# 
+\- Valeurs limites (username) et règles du mot de passe (DataProvider)
 
-# \## Limites connues
+\- Suppression et annulation via une fenêtre modale
 
-# La démo est publique et partagée : les données changent et certains
+\- Capture d'écran automatique en cas d'échec
 
-# résultats peuvent varier.
+
+
+\## Lancer les tests
+
+
+
+Prérequis : JDK 17, Maven, Google Chrome.
+
+
+
+```
+
+cd automation-selenium/automation-selenium
+
+mvn test
+
+```
+
+
+
+\## Limites connues
+
+
+
+La démo est publique et partagée : les données changent et certains résultats peuvent varier.
 
