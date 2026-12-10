@@ -11,21 +11,27 @@ public class LoginPage {
 
     private WebDriver driver;
     private WebDriverWait wait;
+
     //Locators
     private By usernameField = By.name("username");
     private By passwordField = By.name("password");
     private By loginButton = By.cssSelector("button[type='submit']");
     private By invalidCredentialsMessage = By.cssSelector(".oxd-alert-content-text");
-    private By usernameRequired = By.xpath(" //div[input[@name='username']]/following-sibling::span[text()='Required']");
-    private By passwordRequired = By.xpath(" //div[input[@name='password']]/following-sibling::span[text()='Required']");
+    private By usernameRequired = By.xpath(" //div[input[@name='username']]/following-sibling::span");
+    private By passwordRequired = By.xpath(" //div[input[@name='password']]/following-sibling::span");
 
     //Constructor
     public LoginPage(WebDriver driver) {
         this.driver = driver;
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(30));
     }
 
     //Actions
+    public void loginAs(String username, String password) {
+        enterUsername(username);
+        enterPassword(password);
+        clickLogin();
+    }
     public void enterUsername(String username) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(usernameField)).sendKeys(username);
     }
@@ -43,15 +49,15 @@ public class LoginPage {
     }
 
     public String getUsernameRequiredMessage() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(usernameRequired)
-        ).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(usernameRequired)).getText();
     }
 
     public String getPasswordRequiredMessage() {
-        return wait.until(
-                ExpectedConditions.visibilityOfElementLocated(passwordRequired)
-        ).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(passwordRequired)).getText();
+    }
+
+    public boolean isOnLoginPage() {
+        return driver.getCurrentUrl().contains("/auth/login");
     }
 }
 
