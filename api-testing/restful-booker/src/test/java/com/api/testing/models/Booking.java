@@ -8,7 +8,9 @@ public class Booking {
     private boolean depositpaid;
     private BookingDates bookingdates;
     private String additionalneeds;
-    
+    public Booking(){
+
+    }
 
     public Booking(String firstname, String lastname,
                    int totalprice, boolean depositpaid,
