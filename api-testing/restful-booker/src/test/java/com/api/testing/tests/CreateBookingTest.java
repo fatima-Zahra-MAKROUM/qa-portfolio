@@ -4,6 +4,7 @@ import com.api.testing.base.BaseTest;
 import com.api.testing.models.Booking;
 import com.api.testing.models.BookingDates;
 import com.api.testing.models.BookingResponse;
+import com.api.testing.utils.Specs;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -20,13 +21,13 @@ public class CreateBookingTest extends BaseTest {
         Booking booking =new Booking("FnTest","LnTest",150,true,bookingDates,"Breakfast");
 
         given()
-                .contentType("application/json")
-                .accept("application/json")
+                .spec(Specs.requestSpec())
                 .body(booking)
-                .when()
+        .when()
                 .post("/booking")
-                .then()
-                .statusCode(200)
+        .then()
+                .spec(Specs.responseSpec200())
+                .spec(Specs.expectContentType())
                 .body("bookingid",notNullValue())
                 .body(
                         "booking.firstname", equalTo(booking.getFirstname()),
@@ -47,14 +48,14 @@ public class CreateBookingTest extends BaseTest {
         Booking booking =new Booking("FnTest","LnTest",150,true,bookingDates,"Breakfast");
 
         BookingResponse bookingResponse =given()
-                .contentType("application/json")
-                .accept("application/json")
-                .body(booking)
-                .when()
-                .post("/booking")
-                .then()
-                .statusCode(200)
-                .extract().as(BookingResponse.class);
+                                            .spec(Specs.requestSpec())
+                                            .body(booking)
+                                        .when()
+                                            .post("/booking")
+                                        .then()
+                                            .spec(Specs.responseSpec200())
+                                            .spec(Specs.expectContentType())
+                                            .extract().as(BookingResponse.class);
         Assert.assertTrue(bookingResponse.getBookingid() > 0);
         Assert.assertEquals(bookingResponse.getBooking().getFirstname(),booking.getFirstname());
         Assert.assertEquals(bookingResponse.getBooking().getLastname(),booking.getLastname());
@@ -63,5 +64,7 @@ public class CreateBookingTest extends BaseTest {
         Assert.assertEquals(bookingResponse.getBooking().getBookingdates().getCheckin(),booking.getBookingdates().getCheckin());
         Assert.assertEquals(bookingResponse.getBooking().getBookingdates().getCheckout(),booking.getBookingdates().getCheckout());
         Assert.assertEquals(bookingResponse.getBooking().getAdditionalneeds(),booking.getAdditionalneeds());
+
+
     }
 }

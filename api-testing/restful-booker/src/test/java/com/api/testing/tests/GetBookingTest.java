@@ -1,6 +1,7 @@
 package com.api.testing.tests;
 
 import com.api.testing.base.BaseTest;
+import com.api.testing.utils.Specs;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
@@ -10,11 +11,12 @@ public class GetBookingTest extends BaseTest {
     @Test
     public void getBookingListTest(){
         given()
-                .accept("application/json")
+                .spec(Specs.requestSpec())
         .when()
                 .get("/booking")
         .then()
-                .statusCode(200)
+                .spec(Specs.responseSpec200())
+                .spec(Specs.expectContentType())
                 .body("$",not(empty()))
                 .body("[0].bookingid",notNullValue());
     }

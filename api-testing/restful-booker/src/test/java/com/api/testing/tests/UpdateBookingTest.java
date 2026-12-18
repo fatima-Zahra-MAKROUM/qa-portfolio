@@ -3,8 +3,8 @@ package com.api.testing.tests;
 import com.api.testing.base.BaseTest;
 import com.api.testing.models.Booking;
 import com.api.testing.models.BookingDates;
-import com.api.testing.utils.AuthUtils;
 import com.api.testing.utils.BookingUtils;
+import com.api.testing.utils.Specs;
 import org.testng.annotations.Test;
 
 import java.util.HashMap;
@@ -20,15 +20,15 @@ public class UpdateBookingTest extends BaseTest {
         BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
         Booking bookingUpdated = new Booking("SofiaUpdated", "QaTestUpdated", 2500, true, bookingDates, "Breakfast");
             given()
-                .contentType("application/json")
-                .accept("application/json")
-                .cookie("token", AuthUtils.getToken())
-                .body(bookingUpdated)
-                .pathParam("id", bookingId)
+                    .spec(Specs.requestSpec())
+                    .spec(Specs.authRequestSpec())
+                    .body(bookingUpdated)
+                    .pathParam("id", bookingId)
             .when()
-                .put("/booking/{id}")
+                    .put("/booking/{id}")
             .then()
-                .statusCode(200)
+                    .spec(Specs.responseSpec200())
+                    .spec(Specs.expectContentType())
                     .body(
                             "firstname", equalTo(bookingUpdated.getFirstname()),
                             "lastname", equalTo(bookingUpdated.getLastname()),
@@ -37,7 +37,8 @@ public class UpdateBookingTest extends BaseTest {
                             "bookingdates.checkin", equalTo(bookingUpdated.getBookingdates().getCheckin()),
                             "bookingdates.checkout", equalTo(bookingUpdated.getBookingdates().getCheckout()),
                             "additionalneeds", equalTo(bookingUpdated.getAdditionalneeds())
-                    );    }
+                    );
+    }
 
 
     @Test
@@ -46,16 +47,17 @@ public class UpdateBookingTest extends BaseTest {
         Map<String, Object> bookingData = new HashMap<>();
         bookingData.put("lastname", "NewLastName");
         given()
-                .contentType("application/json")
-                .accept("application/json")
-                .cookie("token", AuthUtils.getToken())
+                .spec(Specs.requestSpec())
+                .spec(Specs.authRequestSpec())
                 .body(bookingData)
                 .pathParam("id", id)
         .when()
                 .patch("/booking/{id}")
         .then()
-                .statusCode(200)
-                .body("lastname", equalTo(bookingData.get("lastname")));
+                .spec(Specs.responseSpec200())
+                .spec(Specs.expectContentType())
+                .body("lastname", equalTo(bookingData.get("lastname")),
+                        "firstname", equalTo("Sofia"));
     }
 
 }

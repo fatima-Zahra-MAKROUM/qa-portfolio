@@ -9,13 +9,13 @@ public class AuthUtils {
         AuthRequest authRequest = new AuthRequest("admin", "password123");
 
         return given()
-                    .contentType("application/json")
-                    .accept("application/json")
+                .spec(Specs.requestSpec())
                     .body(authRequest)
                .when()
                     .post("/auth")
                .then()
-                    .statusCode(200)
+                    .spec(Specs.responseSpec200())
+                    .spec(Specs.expectContentType())
                     .extract().path("token");
     }
 

@@ -11,13 +11,13 @@ public class BookingUtils {
         Booking booking = new Booking("Sofia", "QaTest", 2000, true, bookingDates, "Breakfast");
 
         return given()
-                    .contentType("application/json")
-                    .accept("application/json")
+                    .spec(Specs.requestSpec())
                     .body(booking)
                .when()
                     .post("/booking")
                .then()
-                    .statusCode(200)
+                    .spec(Specs.responseSpec200())
+                    .spec(Specs.expectContentType())
                     .extract().path("bookingid");
     }
 }

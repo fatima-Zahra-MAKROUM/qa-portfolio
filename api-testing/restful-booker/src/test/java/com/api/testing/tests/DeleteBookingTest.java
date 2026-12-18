@@ -1,8 +1,8 @@
 package com.api.testing.tests;
 
 import com.api.testing.base.BaseTest;
-import com.api.testing.utils.AuthUtils;
 import com.api.testing.utils.BookingUtils;
+import com.api.testing.utils.Specs;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
@@ -14,13 +14,15 @@ public class DeleteBookingTest extends BaseTest {
 
         int bookingId = BookingUtils.createBooking();
         given()
-                .cookie("token", AuthUtils.getToken())
+                .spec(Specs.authRequestSpec())
                 .pathParam("id", bookingId)
         .when()
                 .delete("/booking/{id}")
         .then()
                 .statusCode(201)
                 .body(equalTo("Created"));
+
+
 
         given()
                 .pathParam("id", bookingId)
