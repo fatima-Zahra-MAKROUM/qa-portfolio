@@ -1,6 +1,6 @@
 # QA Portfolio
 
-Portfolio de tests QA : tests manuels, automatisation Selenium WebDriver et tests API.
+Portfolio de tests QA : tests manuels, automatisation UI avec Selenium WebDriver et automatisation d'API avec REST Assured.
 
 ## Structure du repo
 
@@ -8,8 +8,9 @@ Portfolio de tests QA : tests manuels, automatisation Selenium WebDriver et test
 qa-portfolio/
 ├── orangehrm/
 │   ├── manual-testing/        # Scénarios et test cases
-│   └── automation-selenium/   # Tests automatisés (Java, Selenium WebDriver, TestNG)
-├── api-testing/               # Tests API (en cours)
+│   └── automation-selenium/   # Tests UI (Java, Selenium WebDriver, TestNG)
+├── api-testing/
+│   └── restful-booker/        # Tests API (Java, REST Assured, TestNG)
 └── README.md
 ```
 
@@ -57,9 +58,43 @@ La démo est publique et partagée : les données changent et certains résultat
 
 ---
 
-## API Testing
+## API Testing : Restful Booker
 
-Projet en cours. Les tests API seront ajoutés dans le dossier [`api-testing`](api-testing).
+Automatisation des tests de l'API [Restful Booker](https://restful-booker.herokuapp.com) (gestion de réservations), après des tests exploratoires avec Postman.
+
+### Stack
+
+Java 17, REST Assured, TestNG, Maven
+
+### Ce que couvre l'automatisation
+
+- Opérations CRUD : création, lecture, modification complète (PUT), modification partielle (PATCH) et suppression (DELETE) d'une réservation
+- Authentification par token, centralisée dans une classe utilitaire
+- Sérialisation et désérialisation JSON avec des POJO
+- Request et Response Specifications réutilisables
+- Enchaînement des tests (création, puis lecture, modification et suppression avec l'id obtenu)
+- Tests paramétrés avec DataProvider
+- Vérification des codes HTTP et du contenu des réponses JSON
+
+### Lancer les tests
+
+Prérequis : JDK 17, Maven.
+
+```
+cd api-testing/restful-booker
+mvn test
+```
+
+### En cours
+
+- Tests négatifs (données invalides, token absent ou invalide)
+- Configuration externalisée (`config.properties`)
+- Validation de schéma JSON
+- Rapports Allure et exécution automatique avec GitHub Actions
+
+### Limites connues
+
+L'API Restful Booker est publique et partagée : les données sont réinitialisées régulièrement et les temps de réponse peuvent varier.
 
 ---
 
