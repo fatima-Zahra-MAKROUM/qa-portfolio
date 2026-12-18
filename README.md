@@ -1,16 +1,16 @@
 # QA Portfolio
 
-Portfolio de tests QA : tests manuels, automatisation UI avec Selenium WebDriver et automatisation d'API avec REST Assured.
+QA testing portfolio: manual testing, UI automation with Selenium WebDriver, and API automation with REST Assured.
 
-## Structure du repo
+## Repository structure
 
 ```
 qa-portfolio/
 ├── orangehrm/
-│   ├── manual-testing/        # Scénarios et test cases
-│   └── automation-selenium/   # Tests UI (Java, Selenium WebDriver, TestNG)
+│   ├── manual-testing/        # Scenarios and test cases
+│   └── automation-selenium/   # UI tests (Java, Selenium WebDriver, TestNG)
 ├── api-testing/
-│   └── restful-booker/        # Tests API (Java, REST Assured, TestNG)
+│   └── restful-booker/        # API tests (Java, REST Assured, TestNG)
 └── README.md
 ```
 
@@ -18,87 +18,87 @@ qa-portfolio/
 
 ## OrangeHRM
 
-Tests manuels et automatisés sur la [démo publique OrangeHRM](https://opensource-demo.orangehrmlive.com).
+Manual and automated tests on the [OrangeHRM public demo](https://opensource-demo.orangehrmlive.com).
 
-### Périmètre
+### Scope
 
-- 13 scénarios de test : Authentication, PIM, Leave, Buzz
-- 51 test cases détaillés : Login (14) et PIM (37)
-- 24 test cases automatisés
+- 13 test scenarios: Authentication, PIM, Leave, Buzz
+- 51 detailed test cases: Login (14) and PIM (37)
+- 24 automated test cases
 
-### Résultats des tests manuels
+### Manual testing results
 
-50 Passed, 1 Failed : TC-LOGIN-12 (réinitialisation du mot de passe, erreur HTTP 504).
+50 Passed, 1 Failed: TC-LOGIN-12 (password reset, HTTP 504 error).
 
 ### Stack
 
 Java 17, Selenium WebDriver 4.42.0, TestNG 7.12.0, Maven, Page Object Model, Chrome
 
-### Ce que couvre l'automatisation
+### What the automation covers
 
-- Connexion valide, invalide et champs vides
-- Recherche d'employés
-- Ajout d'un employé, champs obligatoires, upload de photo
-- Valeurs limites (username) et règles du mot de passe (DataProvider)
-- Suppression et annulation via une fenêtre modale
-- Capture d'écran automatique en cas d'échec
+- Valid login, invalid login, and empty fields
+- Employee search
+- Adding an employee, required fields, photo upload
+- Boundary values (username) and password rules (DataProvider)
+- Deletion and cancellation through a modal window
+- Automatic screenshot on failure
 
-### Lancer les tests
+### Running the tests
 
-Prérequis : JDK 17, Maven, Google Chrome.
+Prerequisites: JDK 17, Maven, Google Chrome.
 
 ```
 cd orangehrm/automation-selenium
 mvn test
 ```
 
-### Limites connues
+### Known limitations
 
-La démo est publique et partagée : les données changent et certains résultats peuvent varier.
+The demo is public and shared: data changes and some results may vary.
 
 ---
 
-## API Testing : Restful Booker
+## API Testing: Restful Booker
 
-Automatisation des tests de l'API [Restful Booker](https://restful-booker.herokuapp.com) (gestion de réservations), après des tests exploratoires avec Postman.
+Test automation for the [Restful Booker](https://restful-booker.herokuapp.com) API (booking management), following exploratory testing with Postman.
 
 ### Stack
 
 Java 17, REST Assured, TestNG, Maven
 
-### Ce que couvre l'automatisation
+### What the automation covers
 
-- Opérations CRUD : création, lecture, modification complète (PUT), modification partielle (PATCH) et suppression (DELETE) d'une réservation
-- Authentification par token, centralisée dans une classe utilitaire
-- Sérialisation et désérialisation JSON avec des POJO
-- Request et Response Specifications réutilisables
-- Enchaînement des tests (création, puis lecture, modification et suppression avec l'id obtenu)
-- Tests paramétrés avec DataProvider
-- Vérification des codes HTTP et du contenu des réponses JSON
+- CRUD operations: creating, reading, fully updating (PUT), partially updating (PATCH), and deleting (DELETE) a booking
+- Token-based authentication, centralized in a utility class
+- JSON serialization and deserialization with POJOs
+- Reusable Request and Response Specifications
+- Chained tests (creation, then reading, updating, and deleting with the returned id)
+- Parameterized tests with DataProvider
+- Verification of HTTP status codes and JSON response content
 
-### Lancer les tests
+### Running the tests
 
-Prérequis : JDK 17, Maven.
+Prerequisites: JDK 17, Maven.
 
 ```
 cd api-testing/restful-booker
 mvn test
 ```
 
-### En cours
+### In progress
 
-- Tests négatifs (données invalides, token absent ou invalide)
-- Configuration externalisée (`config.properties`)
-- Validation de schéma JSON
-- Rapports Allure et exécution automatique avec GitHub Actions
+- Negative tests (invalid data, missing or invalid token)
+- Externalized configuration (`config.properties`)
+- JSON schema validation
+- Allure reports and automated execution with GitHub Actions
 
-### Limites connues
+### Known limitations
 
-L'API Restful Booker est publique et partagée : les données sont réinitialisées régulièrement et les temps de réponse peuvent varier.
+The Restful Booker API is public and shared: data is reset regularly and response times may vary.
 
 ---
 
-## Auteure
+## Author
 
 Fatima-Zahra Makroum
 [GitHub](https://github.com/fatima-Zahra-MAKROUM)
