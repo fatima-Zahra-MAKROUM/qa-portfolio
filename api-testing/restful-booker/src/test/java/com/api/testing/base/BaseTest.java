@@ -1,5 +1,6 @@
 package com.api.testing.base;
 
+import com.api.testing.utils.ConfigReader;
 import io.restassured.RestAssured;
 import org.testng.annotations.BeforeClass;
 
@@ -7,7 +8,7 @@ import org.testng.annotations.BeforeClass;
 public class BaseTest {
     @BeforeClass
     public void setUp() {
-        RestAssured.baseURI = "https://restful-booker.herokuapp.com";
+        RestAssured.baseURI = ConfigReader.getBaseUrl();
     }
 }
 

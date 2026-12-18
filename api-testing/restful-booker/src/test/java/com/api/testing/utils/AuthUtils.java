@@ -6,7 +6,9 @@ import static io.restassured.RestAssured.given;
 
 public class AuthUtils {
     public static String getToken() {
-        AuthRequest authRequest = new AuthRequest("admin", "password123");
+        AuthRequest authRequest = new AuthRequest(
+                ConfigReader.getUsername(),
+                ConfigReader.getPassword());
 
         return given()
                 .spec(Specs.requestSpec())
