@@ -96,4 +96,15 @@ public class CreateBookingTest extends BaseTest {
                         "booking.additionalneeds", equalTo(booking.getAdditionalneeds())
                 );
     }
+
+    @Test(groups = "known-bugs")
+    public void createBookingWithEmptyBodyShouldReturn400() {
+        given()
+                .spec(Specs.requestSpec())
+                .body("{}")
+        .when()
+                .post("/booking")
+        .then()
+                .statusCode(400);
+    }
 }
