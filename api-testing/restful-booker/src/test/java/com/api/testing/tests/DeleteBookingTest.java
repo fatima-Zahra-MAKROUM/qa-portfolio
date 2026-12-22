@@ -31,4 +31,26 @@ public class DeleteBookingTest extends BaseTest {
         .then()
                 .statusCode(404);
     }
+
+    @Test
+    public void deleteBookingWithoutAuthShouldReturn403() {
+
+        int bookingId = BookingUtils.createBooking();
+        given()
+                .pathParam("id", bookingId)
+        .when()
+                .delete("/booking/{id}")
+        .then()
+                .statusCode(403)
+                .body(equalTo("Forbidden"));
+
+
+
+        given()
+                .pathParam("id", bookingId)
+                .when()
+                .get("/booking/{id}")
+                .then()
+                .statusCode(200);
+    }
 }
