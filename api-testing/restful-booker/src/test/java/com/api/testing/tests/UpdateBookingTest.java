@@ -99,6 +99,34 @@ public class UpdateBookingTest extends BaseTest {
                 .body("bookingdates.checkin", equalTo("2026-12-21"))
                 .body("bookingdates.checkout", equalTo("2026-12-25"));
     }
+
+    @Test
+    public void updateBookingWithoutFirstnameShouldReturn400() {
+        int bookingId = BookingUtils.createBooking();
+
+        Map<String, Object> dates = new HashMap<>();
+        dates.put("checkin", "2026-12-20");
+        dates.put("checkout", "2026-12-25");
+
+        Map<String, Object> body = new HashMap<>();
+        body.put("lastname", "QaTestUpdated");
+        body.put("totalprice", 2500);
+        body.put("depositpaid", true);
+        body.put("bookingdates", dates);
+        body.put("additionalneeds", "Breakfast");
+
+        given()
+                .spec(Specs.requestSpec())
+                .spec(Specs.authRequestSpec())
+                .body(body)
+                .pathParam("id", bookingId)
+        .when()
+                .put("/booking/{id}")
+        .then()
+                .statusCode(400)
+                .body(equalTo("Bad Request"));
+    }
+
 }
 
 
