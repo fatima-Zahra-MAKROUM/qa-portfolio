@@ -60,6 +60,22 @@ public class UpdateBookingTest extends BaseTest {
                         "firstname", equalTo("Sofia"));
     }
 
+
+    @Test
+    public void updateBookingWithoutAuthShouldReturn403(){
+        int bookingId = BookingUtils.createBooking();
+        BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
+        Booking bookingUpdated = new Booking("SofiaUpdated", "QaTestUpdated", 2500, true, bookingDates, "Breakfast");
+        given()
+                .spec(Specs.requestSpec())
+                .body(bookingUpdated)
+                .pathParam("id", bookingId)
+        .when()
+                .put("/booking/{id}")
+        .then()
+                .statusCode(403)
+                .body(equalTo("Forbidden"));
+    }
 }
 
 
