@@ -1,7 +1,10 @@
 package com.api.testing.tests;
 
 import com.api.testing.base.BaseTest;
+import com.api.testing.utils.BookingUtils;
 import com.api.testing.utils.Specs;
+import io.restassured.path.xml.XmlPath;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
@@ -45,5 +48,24 @@ public class GetBookingByIdTest extends BaseTest {
                 .then()
                 .statusCode(404)
                 .body(equalTo("Not Found"));
+    }
+
+    @Test
+    public void getBookingAsXmlTest() {
+        int bookingId = BookingUtils.createBooking();
+
+        String response = given()
+                .accept("application/xml")
+                .pathParam("id", bookingId)
+        .when()
+                .get("/booking/{id}")
+        .then()
+                .statusCode(200)
+                .extract().asString();
+
+        XmlPath xml = new XmlPath(response);
+        Assert.assertEquals(xml.getString("booking.firstname"), "Sofia");
+        Assert.assertEquals(xml.getString("booking.lastname"), "QaTest");
+        Assert.assertEquals(xml.getInt("booking.totalprice"), 2000);
     }
 }
