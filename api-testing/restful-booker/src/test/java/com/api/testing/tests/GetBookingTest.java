@@ -20,4 +20,17 @@ public class GetBookingTest extends BaseTest {
                 .body("$",not(empty()))
                 .body("[0].bookingid",notNullValue());
     }
+
+    @Test
+    public void filterByUnknownNameShouldReturnEmptyList() {
+        given()
+                .spec(Specs.requestSpec())
+                .queryParam("firstname", "zzzzzzzzzzzzz")
+        .when()
+                .get("/booking")
+        .then()
+                .spec(Specs.responseSpec200())
+                .spec(Specs.expectContentType())
+                .body("$", empty());
+    }
 }
