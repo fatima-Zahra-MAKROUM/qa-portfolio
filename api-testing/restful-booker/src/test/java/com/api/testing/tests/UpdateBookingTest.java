@@ -76,6 +76,29 @@ public class UpdateBookingTest extends BaseTest {
                 .statusCode(403)
                 .body(equalTo("Forbidden"));
     }
+
+    @Test(groups = "known-bugs")
+    public void patchCheckinOnlyShouldKeepCheckout() {
+        int bookingId = BookingUtils.createBooking();
+
+        Map<String, Object> dates = new HashMap<>();
+        dates.put("checkin", "2026-12-21");
+
+        Map<String, Object> body = new HashMap<>();
+        body.put("bookingdates", dates);
+
+        given()
+                .spec(Specs.requestSpec())
+                .spec(Specs.authRequestSpec())
+        .body(body)
+                .pathParam("id", bookingId)
+        .when()
+                .patch("/booking/{id}")
+        .then()
+                .spec(Specs.responseSpec200())
+                .body("bookingdates.checkin", equalTo("2026-12-21"))
+                .body("bookingdates.checkout", equalTo("2026-12-25"));
+    }
 }
 
 
