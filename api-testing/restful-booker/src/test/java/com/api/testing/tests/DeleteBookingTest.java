@@ -2,6 +2,7 @@ package com.api.testing.tests;
 
 import com.api.testing.base.BaseTest;
 import com.api.testing.utils.BookingUtils;
+import com.api.testing.utils.ConfigReader;
 import com.api.testing.utils.Specs;
 import org.testng.annotations.Test;
 
@@ -53,4 +54,26 @@ public class DeleteBookingTest extends BaseTest {
                 .then()
                 .statusCode(200);
     }
+
+    @Test
+    public void deleteBookingWithInvalidTokenShouldReturn403() {
+        int bookingId = BookingUtils.createBooking();
+
+        given()
+                .cookie("token", "invalidtoken123")
+                .pathParam("id", bookingId)
+        .when()
+                .delete("/booking/{id}")
+        .then()
+                .statusCode(403)
+                .body(equalTo("Forbidden"));
+
+        given()
+                .pathParam("id", bookingId)
+        .when()
+                .get("/booking/{id}")
+        .then()
+                .statusCode(200);
+    }
+    
 }
