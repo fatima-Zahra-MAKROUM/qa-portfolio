@@ -50,4 +50,18 @@ public class AuthTest extends BaseTest {
                 .body("reason", equalTo("Bad credentials"))
                 .body("token", nullValue());
     }
+
+    @Test
+    public void authWithEmptyBodyShouldNotReturnToken() {
+        given()
+                .spec(Specs.requestSpec())
+                .body("{}")
+        .when()
+                .post("/auth")
+        .then()
+                .spec(Specs.responseSpec200())
+                .spec(Specs.expectContentType())
+                .body("reason", equalTo("Bad credentials"))
+                .body("token", nullValue());
+    }
 }
