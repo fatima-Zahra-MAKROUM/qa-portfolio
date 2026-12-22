@@ -15,14 +15,7 @@ public class GetBookingByIdTest extends BaseTest {
 
     @Test
     public void getBookingByIdTest() {
-        int id = given()
-                    .spec(Specs.requestSpec())
-                .when()
-                    .get("/booking")
-                .then()
-                    .spec(Specs.responseSpec200())
-                    .spec(Specs.expectContentType())
-                    .extract().path("[0].bookingid");
+        int id = BookingUtils.createBooking();
 
         given()
                 .spec(Specs.requestSpec())
@@ -42,10 +35,10 @@ public class GetBookingByIdTest extends BaseTest {
     @Test
     public void getBookingWithNonExistentIdShouldReturn404() {
         given()
-                .pathParam("id",99999999)
-                .when()
+                .pathParam("id", 99999999)
+        .when()
                 .get("/booking/{id}")
-                .then()
+        .then()
                 .statusCode(404)
                 .body(equalTo("Not Found"));
     }

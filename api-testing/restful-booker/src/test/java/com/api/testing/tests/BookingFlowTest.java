@@ -90,8 +90,6 @@ public class BookingFlowTest extends BaseTest {
                 .statusCode(201)
                 .body(equalTo("Created"));
 
-
-
         given()
                 .pathParam("id", bookingId)
         .when()

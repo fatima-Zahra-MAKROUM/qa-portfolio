@@ -48,14 +48,14 @@ public class CreateBookingTest extends BaseTest {
         Booking booking = new Booking("FnTest", "LnTest", 150, true, bookingDates, "Breakfast");
 
         BookingResponse bookingResponse = given()
-                .spec(Specs.requestSpec())
-                .body(booking)
-                .when()
-                .post("/booking")
-                .then()
-                .spec(Specs.responseSpec200())
-                .spec(Specs.expectContentType())
-                .extract().as(BookingResponse.class);
+                                            .spec(Specs.requestSpec())
+                                            .body(booking)
+                                        .when()
+                                            .post("/booking")
+                                        .then()
+                                            .spec(Specs.responseSpec200())
+                                            .spec(Specs.expectContentType())
+                                            .extract().as(BookingResponse.class);
         Assert.assertTrue(bookingResponse.getBookingid() > 0);
         Assert.assertEquals(bookingResponse.getBooking().getFirstname(), booking.getFirstname());
         Assert.assertEquals(bookingResponse.getBooking().getLastname(), booking.getLastname());
@@ -83,9 +83,9 @@ public class CreateBookingTest extends BaseTest {
         given()
                 .spec(Specs.requestSpec())
                 .body(booking)
-                .when()
+        .when()
                 .post("/booking")
-                .then()
+        .then()
                 .spec(Specs.responseSpec200())
                 .spec(Specs.expectContentType())
                 .body(

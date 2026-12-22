@@ -23,8 +23,6 @@ public class DeleteBookingTest extends BaseTest {
                 .statusCode(201)
                 .body(equalTo("Created"));
 
-
-
         given()
                 .pathParam("id", bookingId)
         .when()
@@ -44,8 +42,6 @@ public class DeleteBookingTest extends BaseTest {
         .then()
                 .statusCode(403)
                 .body(equalTo("Forbidden"));
-
-
 
         given()
                 .pathParam("id", bookingId)
@@ -83,17 +79,17 @@ public class DeleteBookingTest extends BaseTest {
         given()
                 .auth().preemptive().basic(ConfigReader.getUsername(), ConfigReader.getPassword())
                 .pathParam("id", bookingId)
-                .when()
+        .when()
                 .delete("/booking/{id}")
-                .then()
+        .then()
                 .statusCode(201)
                 .body(equalTo("Created"));
 
         given()
                 .pathParam("id", bookingId)
-                .when()
+        .when()
                 .get("/booking/{id}")
-                .then()
+        .then()
                 .statusCode(404);
     }
 

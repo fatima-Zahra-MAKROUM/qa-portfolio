@@ -2,14 +2,11 @@ package com.api.testing.tests;
 
 import com.api.testing.base.BaseTest;
 import com.api.testing.models.AuthRequest;
-import  com.api.testing.utils.AuthUtils;
+import com.api.testing.utils.AuthUtils;
 import com.api.testing.utils.Specs;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-
-import java.util.HashMap;
-import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
@@ -42,9 +39,9 @@ public class AuthTest extends BaseTest {
         given()
                 .spec(Specs.requestSpec())
                 .body(authRequest)
-                .when()
+        .when()
                 .post("/auth")
-                .then()
+        .then()
                 .spec(Specs.responseSpec200())
                 .spec(Specs.expectContentType())
                 .body("reason", equalTo("Bad credentials"))
