@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Restful Booker Suite">
+    <test name="API Tests sans bugs connus">
+        <groups>
+            <run>
+                <exclude name="known-bugs"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.api.testing.tests"/>
+        </packages>
+    </test>
+</suite>
