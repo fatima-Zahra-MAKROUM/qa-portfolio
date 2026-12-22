@@ -62,19 +62,26 @@ The demo is public and shared: data changes and some results may vary.
 
 Test automation for the [Restful Booker](https://restful-booker.herokuapp.com) API (booking management), following exploratory testing with Postman.
 
+### Scope
+
+- 67 documented test cases: Authentication (7), Booking (59), end-to-end flow (1)
+- Manual results: 46 Passed, 21 Failed
+- 30 automated tests in the default suite, plus 2 known-bug tests excluded from it
+
 ### Stack
 
 Java 17, REST Assured, TestNG, Maven
 
 ### What the automation covers
 
-- CRUD operations: creating, reading, fully updating (PUT), partially updating (PATCH), and deleting (DELETE) a booking
-- Token-based authentication, centralized in a utility class
-- JSON serialization and deserialization with POJOs
+- CRUD operations: create, read, full update (PUT), partial update (PATCH), delete
+- Token and Basic authentication
+- Negative tests (bad credentials, missing auth, invalid token, missing field, unknown id)
+- JSON schema validation and an XML response check
+- Serialization and deserialization with POJOs
 - Reusable Request and Response Specifications
-- Chained tests (creation, then reading, updating, and deleting with the returned id)
-- Parameterized tests with DataProvider
-- Verification of HTTP status codes and JSON response content
+- Chained tests and parameterized tests (DataProvider)
+- Externalized configuration (`config.properties`)
 
 ### Running the tests
 
@@ -87,14 +94,12 @@ mvn test
 
 ### In progress
 
-- Negative tests (invalid data, missing or invalid token)
-- Externalized configuration (`config.properties`)
-- JSON schema validation
-- Allure reports and automated execution with GitHub Actions
+- Allure reports
+- Automated execution with GitHub Actions
 
 ### Known limitations
 
-The Restful Booker API is public and shared: data is reset regularly and response times may vary.
+The API is public and shared: data is reset regularly and response times may vary.
 
 ---
 
