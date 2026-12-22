@@ -75,5 +75,26 @@ public class DeleteBookingTest extends BaseTest {
         .then()
                 .statusCode(200);
     }
-    
+
+    @Test
+    public void deleteBookingWithBasicAuthTest() {
+        int bookingId = BookingUtils.createBooking();
+
+        given()
+                .auth().preemptive().basic(ConfigReader.getUsername(), ConfigReader.getPassword())
+                .pathParam("id", bookingId)
+                .when()
+                .delete("/booking/{id}")
+                .then()
+                .statusCode(201)
+                .body(equalTo("Created"));
+
+        given()
+                .pathParam("id", bookingId)
+                .when()
+                .get("/booking/{id}")
+                .then()
+                .statusCode(404);
+    }
+
 }
