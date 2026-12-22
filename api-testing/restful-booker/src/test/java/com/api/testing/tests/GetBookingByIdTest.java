@@ -5,6 +5,7 @@ import com.api.testing.utils.Specs;
 import org.testng.annotations.Test;
 
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
 public class GetBookingByIdTest extends BaseTest {
@@ -33,5 +34,16 @@ public class GetBookingByIdTest extends BaseTest {
                 .body("totalprice", notNullValue())
                 .body("bookingdates.checkin", notNullValue())
                 .body("bookingdates.checkout", notNullValue());
+    }
+
+    @Test
+    public void getBookingWithNonExistentIdShouldReturn404() {
+        given()
+                .pathParam("id",99999999)
+                .when()
+                .get("/booking/{id}")
+                .then()
+                .statusCode(404)
+                .body(equalTo("Not Found"));
     }
 }
