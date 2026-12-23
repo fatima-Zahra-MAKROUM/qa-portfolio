@@ -41,3 +41,6 @@ build/
 
 ### Excel ###
 ~$*
+
+# Local Allure and Node installations
+.allure/

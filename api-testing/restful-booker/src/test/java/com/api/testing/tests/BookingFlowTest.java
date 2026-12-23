@@ -1,5 +1,6 @@
 package com.api.testing.tests;
 
+import io.qameta.allure.Feature;
 import com.api.testing.base.BaseTest;
 import com.api.testing.models.Booking;
 import com.api.testing.models.BookingDates;
@@ -13,6 +14,7 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
+@Feature("End-to-End Flow")
 public class BookingFlowTest extends BaseTest {
 
     private int bookingId;
@@ -24,7 +26,7 @@ public class BookingFlowTest extends BaseTest {
         this.token = AuthUtils.getToken();
     }
 
-    @Test
+    @Test(description = "TC-FLOW-01: 1. create")
     public void createBookingFlow(){
         BookingDates bookingDates=new BookingDates("2026-12-20","2026-12-25");
         this.booking =new Booking("FnTest","LnTest",150,true,bookingDates,"Breakfast");
@@ -40,7 +42,7 @@ public class BookingFlowTest extends BaseTest {
                                     .extract().path("bookingid");
     }
 
-    @Test(dependsOnMethods = "createBookingFlow")
+    @Test(dependsOnMethods = "createBookingFlow", description = "TC-FLOW-01: 2. read")
     public void getBookingFlow() {
         given()
                 .spec(Specs.requestSpec())
@@ -55,7 +57,7 @@ public class BookingFlowTest extends BaseTest {
                         "totalprice", equalTo(booking.getTotalprice()));
     }
 
-    @Test(dependsOnMethods = "getBookingFlow")
+    @Test(dependsOnMethods = "getBookingFlow", description = "TC-FLOW-01: 3. update")
     public void updateBookingFlow(){
         BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
         Booking bookingUpdated = new Booking("SofiaUpdated", "QaTestUpdated", 2500, true, bookingDates, "Breakfast");
@@ -79,7 +81,7 @@ public class BookingFlowTest extends BaseTest {
                         "additionalneeds", equalTo(bookingUpdated.getAdditionalneeds())
                 );
     }
-    @Test(dependsOnMethods = "updateBookingFlow")
+    @Test(dependsOnMethods = "updateBookingFlow", description = "TC-FLOW-01: 4. delete and verify")
     public void deleteBookingFlow(){
         given()
                 .cookie("token",token)

@@ -1,5 +1,6 @@
 package com.api.testing.tests;
 
+import io.qameta.allure.Feature;
 import com.api.testing.base.BaseTest;
 import com.api.testing.utils.Specs;
 import org.testng.annotations.Test;
@@ -7,8 +8,9 @@ import org.testng.annotations.Test;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
+@Feature("Get Booking")
 public class GetBookingTest extends BaseTest {
-    @Test
+    @Test(description = "TC-BOOK-01: list all bookings")
     public void getBookingListTest(){
         given()
                 .spec(Specs.requestSpec())
@@ -21,7 +23,7 @@ public class GetBookingTest extends BaseTest {
                 .body("[0].bookingid",notNullValue());
     }
 
-    @Test
+    @Test(description = "TC-BOOK-05: filter by unknown name")
     public void filterByUnknownNameShouldReturnEmptyList() {
         given()
                 .spec(Specs.requestSpec())

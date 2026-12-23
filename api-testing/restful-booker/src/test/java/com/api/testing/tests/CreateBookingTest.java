@@ -1,5 +1,6 @@
 package com.api.testing.tests;
 
+import io.qameta.allure.Feature;
 import com.api.testing.base.BaseTest;
 import com.api.testing.models.Booking;
 import com.api.testing.models.BookingDates;
@@ -13,9 +14,10 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
+@Feature("Create Booking")
 public class CreateBookingTest extends BaseTest {
 
-    @Test
+    @Test(description = "TC-BOOK-19: create a valid booking")
     public void createBookingTest() {
 
         BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
@@ -42,7 +44,7 @@ public class CreateBookingTest extends BaseTest {
 
     }
 
-    @Test
+    @Test(description = "TC-BOOK-19: create a booking (deserialization)")
     public void createBookingDeserializationTest() {
         BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
         Booking booking = new Booking("FnTest", "LnTest", 150, true, bookingDates, "Breakfast");
@@ -75,7 +77,7 @@ public class CreateBookingTest extends BaseTest {
         };
     }
 
-    @Test(dataProvider = "bookingData")
+    @Test(dataProvider = "bookingData", description = "TC-BOOK-19: create a booking (data-driven)")
     public void createBookingDataDrivenTest(String firstname, String lastname, int totalprice, boolean depositpaid, String checkin, String checkout, String additionalneeds) {
         BookingDates bookingDates = new BookingDates(checkin, checkout);
         Booking booking = new Booking(firstname, lastname, totalprice, depositpaid, bookingDates, additionalneeds);
@@ -97,7 +99,7 @@ public class CreateBookingTest extends BaseTest {
                 );
     }
 
-    @Test(groups = "known-bugs")
+    @Test(groups = "known-bugs", description = "TC-BOOK-23: create with an empty body")
     public void createBookingWithEmptyBodyShouldReturn400() {
         given()
                 .spec(Specs.requestSpec())

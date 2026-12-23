@@ -1,5 +1,6 @@
 package com.api.testing.tests;
 
+import io.qameta.allure.Feature;
 import com.api.testing.base.BaseTest;
 import com.api.testing.models.Booking;
 import com.api.testing.models.BookingDates;
@@ -13,8 +14,9 @@ import java.util.Map;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.equalTo;
 
+@Feature("Update Booking")
 public class UpdateBookingTest extends BaseTest {
-    @Test
+    @Test(description = "TC-BOOK-33: valid PUT with cookie")
     public void updateBookingTest(){
         int bookingId = BookingUtils.createBooking();
         BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
@@ -41,7 +43,7 @@ public class UpdateBookingTest extends BaseTest {
     }
 
 
-    @Test
+    @Test(description = "TC-BOOK-42: PATCH a single field")
     public void partialUpdateBookingTest() {
         int id = BookingUtils.createBooking();
         Map<String, Object> bookingData = new HashMap<>();
@@ -61,7 +63,7 @@ public class UpdateBookingTest extends BaseTest {
     }
 
 
-    @Test
+    @Test(description = "TC-BOOK-36: PUT without authentication")
     public void updateBookingWithoutAuthShouldReturn403(){
         int bookingId = BookingUtils.createBooking();
         BookingDates bookingDates = new BookingDates("2026-12-20", "2026-12-25");
@@ -77,7 +79,7 @@ public class UpdateBookingTest extends BaseTest {
                 .body(equalTo("Forbidden"));
     }
 
-    @Test(groups = "known-bugs")
+    @Test(groups = "known-bugs", description = "TC-BOOK-44: PATCH a single nested date")
     public void patchCheckinOnlyShouldKeepCheckout() {
         int bookingId = BookingUtils.createBooking();
 
@@ -100,7 +102,7 @@ public class UpdateBookingTest extends BaseTest {
                 .body("bookingdates.checkout", equalTo("2026-12-25"));
     }
 
-    @Test
+    @Test(description = "TC-BOOK-39: PUT without firstname")
     public void updateBookingWithoutFirstnameShouldReturn400() {
         int bookingId = BookingUtils.createBooking();
 
@@ -128,5 +130,3 @@ public class UpdateBookingTest extends BaseTest {
     }
 
 }
-
-
