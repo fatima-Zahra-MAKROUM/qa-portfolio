@@ -1,5 +1,7 @@
 # QA Portfolio
 
+[![Tests API](https://github.com/fatima-Zahra-MAKROUM/qa-portfolio/actions/workflows/api-tests.yml/badge.svg)](https://github.com/fatima-Zahra-MAKROUM/qa-portfolio/actions/workflows/api-tests.yml)
+
 QA testing portfolio: manual testing, UI automation with Selenium WebDriver, and API automation with REST Assured.
 
 ## Repository structure
@@ -92,10 +94,20 @@ cd api-testing/restful-booker
 mvn test
 ```
 
-### In progress
+### Allure report
 
-- Allure reports
-- Automated execution with GitHub Actions
+```
+cd api-testing/restful-booker
+mvn clean test
+mvn allure:serve
+```
+
+### Continuous integration
+
+GitHub Actions runs the API tests on every push and pull request, and on demand.
+
+- The API password is stored in a GitHub secret
+- Allure results are uploaded as a downloadable artifact
 
 ### Known limitations
 
