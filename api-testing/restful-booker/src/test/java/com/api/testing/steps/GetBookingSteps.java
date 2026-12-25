@@ -10,10 +10,10 @@ import static org.hamcrest.Matchers.equalTo;
 public class GetBookingSteps {
     private Response response;
 
-    @When("I search for the booking with id {int}")
-    public void searchBookingById(Integer id) {
+    @When("I search for the booking with id {word}")
+    public void searchBookingById(String word) {
         response = given()
-                .pathParam("id", id)
+                .pathParam("id", word)
                 .when()
                 .get("/booking/{id}");
     }
