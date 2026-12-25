@@ -10,6 +10,7 @@
         </groups>
         <packages>
             <package name="com.api.testing.tests"/>
+            <package name="com.api.testing.runners"/>
         </packages>
     </test>
 </suite>
