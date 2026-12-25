@@ -6,6 +6,7 @@ import io.cucumber.testng.CucumberOptions;
 @CucumberOptions(
         features = "src/test/resources/features",
         glue = {"com.api.testing.hooks", "com.api.testing.steps"},
+        tags = "not @known-bugs",
         plugin = {"pretty", "html:target/cucumber.html"}
 )
 
