@@ -2,7 +2,7 @@
 
 [![Tests API](https://github.com/fatima-Zahra-MAKROUM/qa-portfolio/actions/workflows/api-tests.yml/badge.svg)](https://github.com/fatima-Zahra-MAKROUM/qa-portfolio/actions/workflows/api-tests.yml)
 
-QA testing portfolio: manual testing, UI automation with Selenium WebDriver, and API automation with REST Assured.
+QA testing portfolio: manual testing, UI automation with Selenium WebDriver, and API automation with REST Assured and Cucumber.
 
 ## Repository structure
 
@@ -12,7 +12,7 @@ qa-portfolio/
 │   ├── manual-testing/        # Scenarios and test cases
 │   └── automation-selenium/   # UI tests (Java, Selenium WebDriver, TestNG)
 ├── api-testing/
-│   └── restful-booker/        # API tests (Java, REST Assured, TestNG)
+│   └── restful-booker/        # API tests (Java, REST Assured, TestNG, Cucumber)
 └── README.md
 ```
 
@@ -68,11 +68,12 @@ Test automation for the [Restful Booker](https://restful-booker.herokuapp.com) A
 
 - 67 documented test cases: Authentication (7), Booking (59), end-to-end flow (1)
 - Manual results: 46 Passed, 21 Failed
-- 30 automated tests in the default suite, plus 2 known-bug tests excluded from it
+- 28 automated test cases
+- 35 tests in the default suite (30 TestNG, 5 Cucumber), plus 3 known-bug tests excluded from it
 
 ### Stack
 
-Java 17, REST Assured, TestNG, Maven
+Java 17, REST Assured, TestNG, Cucumber (Gherkin), JSON Schema Validator, Allure, Maven, GitHub Actions
 
 ### What the automation covers
 
@@ -83,6 +84,7 @@ Java 17, REST Assured, TestNG, Maven
 - Serialization and deserialization with POJOs
 - Reusable Request and Response Specifications
 - Chained tests and parameterized tests (DataProvider)
+- Gherkin scenarios with Cucumber (Scenario Outline, Background, Data Table, Doc String, tags)
 - Externalized configuration (`config.properties`)
 
 ### Running the tests
