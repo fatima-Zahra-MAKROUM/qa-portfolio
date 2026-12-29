@@ -2,7 +2,7 @@
 
 [![Tests API](https://github.com/fatima-Zahra-MAKROUM/qa-portfolio/actions/workflows/api-tests.yml/badge.svg)](https://github.com/fatima-Zahra-MAKROUM/qa-portfolio/actions/workflows/api-tests.yml)
 
-QA testing portfolio: manual testing, UI automation with Selenium WebDriver, and API automation with REST Assured and Cucumber.
+QA testing portfolio: manual testing, UI automation with Selenium WebDriver, API automation with REST Assured and Cucumber, and test management with Jira and Xray.
 
 ## Repository structure
 
@@ -13,6 +13,9 @@ qa-portfolio/
 │   └── automation-selenium/   # UI tests (Java, Selenium WebDriver, TestNG)
 ├── api-testing/
 │   └── restful-booker/        # API tests (Java, REST Assured, TestNG, Cucumber)
+├── docs/
+│   └── xray/                  # Jira and Xray screenshots
+├── .github/workflows/         # GitHub Actions pipeline
 └── README.md
 ```
 
@@ -110,10 +113,39 @@ GitHub Actions runs the API tests on every push and pull request, and on demand.
 
 - The API password is stored in a GitHub secret
 - Allure results are uploaded as a downloadable artifact
+- On demand, the results are also sent to Xray through its REST API
 
 ### Known limitations
 
 The API is public and shared: data is reset regularly and response times may vary.
+
+---
+
+## Test management with Jira and Xray
+
+Practice on a personal Jira Cloud site with the Xray app, using test cases from the two projects above.
+
+### Manual tests: OrangeHRM
+
+One sprint, from the user stories to the bug report:
+
+- 3 user stories with acceptance criteria: add an employee, delete an employee, reset the password
+- 7 manual tests with steps, reusable preconditions, and links to their user story
+- 2 test plans and 3 test executions
+- Results: 5 Passed, 2 Failed
+- 1 bug created from a failed test and linked to both failed tests
+
+The two failed tests cover the password reset: in this run, the demo answered "Reset password link was not sent" for a valid and for an unknown username.
+
+![Xray test execution with passed and failed tests](docs/xray/xray-execution.png)
+
+![Bug report in Jira](docs/xray/xray-bug.png)
+
+### Automated tests: Restful Booker
+
+When the GitHub Actions workflow is started manually, it sends the JUnit XML report to Xray. Xray creates the test execution, and the tests that do not exist yet: 35 results imported, 35 Passed.
+
+![Automated results imported into Xray](docs/xray/xray-automation.png)
 
 ---
 
