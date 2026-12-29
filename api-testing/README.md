@@ -4,16 +4,23 @@ API testing projects of my QA portfolio.
 
 ## Restful Booker
 
-REST Assured automation of a booking management API.
+API tests for a booking management API, written with REST Assured, TestNG and Cucumber.
 
 ```
 restful-booker/
 ├── docs/           # Test scenarios and test cases (Excel)
 ├── src/test/
-│   ├── java/       # base, models, utils, tests
-│   └── resources/  # config.properties, JSON schemas
+│   ├── java/       # base, models, utils, tests, hooks, steps, runners
+│   └── resources/  # config.properties, JSON schemas, Cucumber features
 ├── pom.xml
 └── testng.xml
+```
+
+### Running the tests
+
+```
+cd api-testing/restful-booker
+mvn clean test
 ```
 
 ### Main bugs found
