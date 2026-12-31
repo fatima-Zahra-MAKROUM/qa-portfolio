@@ -12,6 +12,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: maven
       - run: mvn clean test
         working-directory: api-testing/restful-booker
         env:
