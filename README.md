@@ -30,6 +30,7 @@ Manual and automated tests on the [OrangeHRM public demo](https://opensource-dem
 - 13 test scenarios: Authentication, PIM, Leave, Buzz
 - 51 detailed test cases: Login (14) and PIM (37)
 - 24 automated test cases
+- Documentation: [scenarios, test cases and bug report](orangehrm/manual-testing/OrangeHRM_Test_Documentation.xlsx)
 
 ### Manual testing results
 
@@ -73,6 +74,7 @@ Test automation for the [Restful Booker](https://restful-booker.herokuapp.com) A
 - Manual results: 46 Passed, 21 Failed
 - 28 automated test cases
 - 35 tests in the default suite (30 TestNG, 5 Cucumber), plus 3 known-bug tests excluded from it
+- Documentation: [scenarios, test cases and bug reports](api-testing/restful-booker/docs/Test_Cases_API_RestfulBooker.xlsx)
 
 ### Stack
 
