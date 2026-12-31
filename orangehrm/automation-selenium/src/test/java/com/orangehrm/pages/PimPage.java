@@ -1,6 +1,7 @@
 package com.orangehrm.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -44,7 +45,9 @@ public class PimPage {
     }
 
     public void enterEmployeeName(String name) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(employeeNameField)).sendKeys(name);
+        WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(employeeNameField));
+        field.sendKeys(Keys.chord(Keys.CONTROL, "a"), Keys.DELETE);
+        field.sendKeys(name);
     }
 
     public void enterEmployeeId(String id) {
